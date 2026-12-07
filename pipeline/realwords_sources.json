@@ -3,16 +3,16 @@
   "hunspell": {
    "dictionary": "libreoffice/af_ZA/af_ZA",
    "licence": "see README_af_ZA.txt: MySpell Afrikaans Spellchecker ------------------------------  1. Welcome 2. Copyright 3. Installation and Setup 4. Contributing 5. Copying  Enjoy!  1. Welcome ",
-   "coverage_of_reference_words": 0.629,
-   "coverage_of_frequent_words": 0.895,
-   "bank_items_accepted": 516,
+   "coverage_of_reference_words": 0.477,
+   "coverage_of_frequent_words": 0.869,
+   "bank_items_accepted": 164,
    "compounding": "off"
   },
   "unimorph": {
    "repository": "https://github.com/unimorph/afr",
    "licence": "CC BY-SA 3.0",
    "forms": 297209,
-   "bank_items_accepted": 985
+   "bank_items_accepted": 376
   },
   "bible": {
    "texts": [
@@ -22,8 +22,8 @@
     }
    ],
    "word_types": 8095,
-   "new_forms_not_in_lists": 231,
-   "bank_items_accepted": 1
+   "new_forms_not_in_lists": 1,
+   "bank_items_accepted": 0
   }
  },
  "albanian-sq": {
@@ -49,16 +49,16 @@
   "hunspell": {
    "dictionary": "elastic/am_ET/am_ET",
    "licence": "see Copyright: The contents of this package are provided \"as is\" into the public domain by the Ge'ez Frontier Foundation (GFF).  The GFF makes no representations or warranties",
-   "coverage_of_reference_words": 0.542,
-   "coverage_of_frequent_words": 0.976,
-   "bank_items_accepted": 2865,
+   "coverage_of_reference_words": 0.408,
+   "coverage_of_frequent_words": 0.962,
+   "bank_items_accepted": 660,
    "compounding": "off"
   },
   "unimorph": {
    "repository": "https://github.com/unimorph/amh",
    "licence": "CC BY-SA 3.0",
    "forms": 42929,
-   "bank_items_accepted": 1018
+   "bank_items_accepted": 461
   },
   "bible": {
    "texts": [
@@ -68,8 +68,8 @@
     }
    ],
    "word_types": 28504,
-   "new_forms_not_in_lists": 11435,
-   "bank_items_accepted": 610
+   "new_forms_not_in_lists": 3826,
+   "bank_items_accepted": 100
   }
  },
  "arabic-ar": {
@@ -733,9 +733,9 @@
   "hunspell": {
    "dictionary": "elastic/ha_GH/ha-GH",
    "licence": "see the collection's licence file",
-   "coverage_of_reference_words": 0.076,
-   "coverage_of_frequent_words": 0.242,
-   "bank_items_accepted": 1342,
+   "coverage_of_reference_words": 0.075,
+   "coverage_of_frequent_words": 0.24,
+   "bank_items_accepted": 815,
    "compounding": "off"
   },
   "bible": {
@@ -750,8 +750,8 @@
     }
    ],
    "word_types": 8759,
-   "new_forms_not_in_lists": 1121,
-   "bank_items_accepted": 83
+   "new_forms_not_in_lists": 749,
+   "bank_items_accepted": 32
   }
  },
  "hebrew-he": {
@@ -1185,16 +1185,16 @@
   "hunspell": {
    "dictionary": "elastic/mg_MG/mg_MG",
    "licence": "see README_mg_MG.txt: 1. Version  This is version 0.03 of myspell-mg.  2. Copyright  Myspell dictionary for Malagasy Copyright 2004 Rado Ramarotafika <rado@linuxmg.org>              ",
-   "coverage_of_reference_words": 0.199,
-   "coverage_of_frequent_words": 0.754,
-   "bank_items_accepted": 75,
+   "coverage_of_reference_words": 0.148,
+   "coverage_of_frequent_words": 0.692,
+   "bank_items_accepted": 21,
    "compounding": "off"
   },
   "unimorph": {
    "repository": "https://github.com/unimorph/mlg",
    "licence": "CC BY-SA 3.0",
    "forms": 636,
-   "bank_items_accepted": 44
+   "bank_items_accepted": 20
   },
   "bible": {
    "texts": [
@@ -1204,8 +1204,8 @@
     }
    ],
    "word_types": 9853,
-   "new_forms_not_in_lists": 1220,
-   "bank_items_accepted": 115
+   "new_forms_not_in_lists": 99,
+   "bank_items_accepted": 7
   }
  },
  "malay-ms": {
@@ -1872,9 +1872,9 @@
   "hunspell": {
    "dictionary": "fastspell/so_SO",
    "licence": "see so_SO.license: 1. Version This is version 0.1 of myspell-so. 2. Copyright Copyright 2009 Mohamed I. Mursal and Kevin P. Scannell This program is free software; you can redistr",
-   "coverage_of_reference_words": 0.113,
-   "coverage_of_frequent_words": 0.738,
-   "bank_items_accepted": 671,
+   "coverage_of_reference_words": 0.133,
+   "coverage_of_frequent_words": 0.706,
+   "bank_items_accepted": 312,
    "compounding": "off"
   },
   "bible": {
@@ -1889,8 +1889,8 @@
     }
    ],
    "word_types": 32632,
-   "new_forms_not_in_lists": 11258,
-   "bank_items_accepted": 141
+   "new_forms_not_in_lists": 1494,
+   "bank_items_accepted": 7
   }
  },
  "spanish-es": {
@@ -1935,9 +1935,9 @@
   "hunspell": {
    "dictionary": "libreoffice/sw_TZ/sw_TZ",
    "licence": "see README_sw_TZ.txt: README Swahili Myspell Dictionary Release 1.1 2005-08-17  1. Intro   Myspell Swahili Dictionary - Compiled by Alberto Escudero-Pascual aep@it46.se http://www.it",
-   "coverage_of_reference_words": 0.236,
-   "coverage_of_frequent_words": 0.768,
-   "bank_items_accepted": 2404,
+   "coverage_of_reference_words": 0.218,
+   "coverage_of_frequent_words": 0.789,
+   "bank_items_accepted": 984,
    "compounding": "off"
   },
   "bible": {
@@ -1948,8 +1948,8 @@
     }
    ],
    "word_types": 6459,
-   "new_forms_not_in_lists": 577,
-   "bank_items_accepted": 4
+   "new_forms_not_in_lists": 251,
+   "bank_items_accepted": 0
   }
  },
  "swedish-sv": {

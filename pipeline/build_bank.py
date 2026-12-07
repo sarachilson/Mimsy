@@ -1169,6 +1169,7 @@ EXTRA_DESC = {"kaz_mkd_books_news": "and the books and news of the Multi-Domain 
               "mlt_macocu": "and the Maltese web corpus MaCoCu-mt 2.0", "awa_kmi": "the K.M. Institute Awadhi corpus",
               "awa_manas": "and the Ramcharitmanas",
               "bra_kmi": "the K.M. Institute Braj corpus", "mag_kmi": "the K.M. Institute Magahi corpus"}
+EXTRA_DESC.update({c + "_wura": "and the WURA collection of news and audited web text" for c in ("orm", "mlg", "hau", "amh", "som", "swa", "afr")})
 
 
 def caution_items(cfg, st):

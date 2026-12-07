@@ -402,3 +402,13 @@ User: "the more the dictionaries catch the better. pseudowords being removed by 
 - Still skipped under 20%: Punjabi (11%), Odia, Guarani, Kinyarwanda, Lingala.
 - 59 languages have no check of any kind. Fedora/CentOS package dictionaries exist for some (Xhosa, Sesotho, Northern Sotho, Maltese) but are not on GitHub, so they cannot be fetched from the workspace.
 - Not judged by a speaker: the high rates for Sorani (8.6%), Quechua (9.1%) and Venetian (7.3%) may include over-acceptance by the affix rules.
+
+## 19. WURA for seven African languages (7 Dec 2026)
+
+User: wanted more data for Afan Oromo, Somali and Kiswahili, "and any others provided enough data"; then "ok to all suggestions".
+
+- Source: WURA document files (Apache-2.0): news sites checked by hand plus an audited part of the mC4 web crawl. Twelve files were downloaded on the user's PC (`get_wura.py`) and counted there (`count_wura.py`, in steps of under three minutes; never two counts at once, parallel reads through the PC link lost lines).
+- Left out while counting: translation-farm sites (address begins with the language code; `_hplt/farms.tsv`), jw.org (religious text), spam documents (three or more adult, pill or gambling words), pages whose address was already counted from HPLT, exact repeats, lines of fewer than 5 words, lines where half the words are common English or French, and words found on only one site.
+- Used (words counted): Afrikaans 552.9 M, Swahili 401.3 M, Somali 247.5 M, Hausa 123.5 M, Amharic 63.4 M, Malagasy 36.1 M, Oromo 3.3 M (half of the Oromo documents were already in HPLT).
+- Not used: Shona (a good part is Kinyarwanda from Rwandan news sites), Chichewa (mostly jw.org; Tumbuka and Luganda pages), Zulu (Ndebele news, Afrikaans and English junk), Igbo and Xhosa (Wikipedia, jw.org, web code); Kinyarwanda, Tigrinya, Sesotho, Yoruba (little or nothing beyond what Mimsy has); Egyptian Arabic (not downloaded).
+- Config: `<code>_wura` first in `leipzig_extra`; `ref_cap=300000` for Afrikaans, Somali, Swahili, Amharic (Hausa, Malagasy, Oromo had it). Swahili now takes its Zipf values from the text corpora (`zipf_source="leipzig"`): the FILMS Swahili subtitles have only about 0.5 M tokens.

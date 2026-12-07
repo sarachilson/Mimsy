@@ -5,10 +5,14 @@ count), for languages.py `leipzig_extra` as "<code>_wura" (7 Dec 2026).
 WURA documents have no per-line language labels or machine-translation scores (unlike HPLT), so:
   * a document whose address was already counted from HPLT is skipped (url list made with --hplt-urls), and so is an
     exact repeat of a document already counted (same text);
+  * documents from translation farms are skipped (site address starting with the language code, WURA_CODES; and
+    the sites in _hplt/farms.tsv);
+  * documents from jw.org (religious text) and spam documents (three or more adult, pill or gambling words) are skipped;
   * text lines of fewer than MIN_LINE words are left out (menus, captions);
   * a line is left out when half or more of its words of 3+ letters are common English or French words (Zipf >= 3 in
     Mimsy's English and French lists, and not nearly as common in the language's own list);
-  * words found on fewer than MIN_SITES different web sites are left out at the end, as in count_hplt.py.
+  * words found on fewer than MIN_SITES different web sites are left out at the end, as in count_hplt.py
+    (WURA_MIN_SITES; 2 was used, because the news part comes from a handful of sites).
 Capitalisation is kept, so the loader can treat capitalised-only forms as names.
 
 Resumable, because the PC shell allows about three minutes per command:
@@ -20,7 +24,7 @@ import sys, os, re, json, time, gzip, pickle, glob, hashlib, collections, subpro
 
 D = os.path.expanduser("~/wura"); os.makedirs(D, exist_ok=True)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIN_LINE, MIN_SITES, LIMIT = 5, 3, float(os.environ.get("WURA_LIMIT", 150))
+MIN_LINE, MIN_SITES, LIMIT = 5, int(os.environ.get("WURA_MIN_SITES", 3)), float(os.environ.get("WURA_LIMIT", 150))
 NORM = re.compile(r"^(?:www\d?|m|mobile|amp)\.")
 
 
@@ -85,6 +89,18 @@ own = zipfs(lang); FOREIGN = set()
 for code in ("english-en", "french-fr"):
     for w, z in zipfs(code).items():
         if z >= 3 and own.get(w, 0) < z - 1: FOREIGN.add(w)
+# Translation farms, as in count_hplt.py: sites whose address starts with the language code (WURA_CODES=sw,swa;
+# Wikimedia exempt) and the sites in _hplt/farms.tsv (hplt_farms.py).
+CODES = [c for c in os.environ.get("WURA_CODES", "").split(",") if c]
+farm = re.compile(r"^(?:%s)\." % "|".join(map(re.escape, CODES))) if CODES else None
+WIKI = ("wikipedia.org", "wikisource.org", "wiktionary.org", "wikibooks.org", "wikiquote.org", "wikimedia.org")
+# Religious publisher present in most files (Mimsy does not use religious-heavy text), and spam: a document with three or
+# more of the words below (adult, pills, gambling) is skipped; so is a site whose address contains one.
+DROP_HOST = re.compile(r"(?:^|\.)jw\.org$")
+SPAM = re.compile(r"\b(?:milf|bbw|shemale|porno?|xxx|tits|hentai|viagra|cialis|casino|escorts?|sexcam|webcam|dating|blowjob|anal)\b", re.I)
+SPAM_HOST = re.compile(r"milf|porn|xxx|sex|dating|casino|escort|videochat|webcam|viagra|cialis|pharma")
+fp = os.path.join(HERE, "_hplt", "farms.tsv")
+FARMS = {l.split("\t")[0].strip() for l in open(fp, encoding="utf-8")} if os.path.exists(fp) else set()
 seen_urls = set(l.strip() for l in open(hplt_urls, encoding="utf-8")) if hplt_urls else set()
 hp = f"{D}/{tag}.hashes.pkl"
 hashes = pickle.load(open(hp, "rb")) if os.path.exists(hp) else set()
@@ -100,6 +116,10 @@ with open(src, "rb") as f:
         s["documents"] += 1
         u = d.get("url") or ""; host = host_of(u)
         text = "\n".join(x for x in (d.get("headline"), d.get("content")) if x)
+        if (farm and farm.match(host) and not host.endswith(WIKI)) or host in FARMS:
+            s["documents_farm"] += 1; continue
+        if DROP_HOST.search(host): s["documents_religious_site"] += 1; continue
+        if SPAM_HOST.search(host) or len(SPAM.findall(text)) >= 3: s["documents_spam"] += 1; continue
         if u and url_key(u) in seen_urls: s["documents_in_hplt"] += 1; continue
         h = hashlib.md5(text.encode("utf-8")).digest()[:8]
         if h in hashes: s["documents_repeated"] += 1; continue

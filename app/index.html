@@ -2475,6 +2475,12 @@ const EXTRA_SOURCES = {
     bullets: ["The complete poem, seven books", "Older vocabulary and spellings than today's Awadhi"],
     cite: `Tulsidas (c. 1574–1577). <i>Rāmcaritmānas</i>. Devanagari text from <a href="https://github.com/WirelessAlien/Ramcharitmanas" target="_blank" rel="noopener">github.com/WirelessAlien/Ramcharitmanas</a> (public domain, Unlicense)` } };
 // HPLT 3.0 web text (pipeline/count_hplt.py): one generic entry; millions of words kept per language.
+// WURA (news sites checked by hand plus audited web text) for seven African languages, counted with pipeline/count_wura.py
+const WURA_DOCS = { orm: "10,173", mlg: "163,356", hau: "330,766", amh: "113,594", som: "921,448", swa: "958,706", afr: "933,291" };
+for (const c in WURA_DOCS) EXTRA_SOURCES[c + "_wura"] = {
+  name: "WURA: news and audited web text (Oladipo et al., 2023)",
+  bullets: [WURA_DOCS[c] + " documents, mostly from news sites", "Left out: machine-translated sites, religious and spam pages, pages already counted from HPLT, and lines mostly in English or French"],
+  cite: `Oladipo, A., Adeyemi, M., Ahia, O., Owodunni, A., Ogundepo, O., Adelani, D., &amp; Lin, J. (2023). Better quality pre-training data and T5 models for African languages. <i>Proceedings of EMNLP 2023</i>, 158–168. Data: <a href="https://huggingface.co/datasets/castorini/wura" target="_blank" rel="noopener">huggingface.co/datasets/castorini/wura</a> (Apache-2.0)` };
 const hpltSource = k => ({
   name: "HPLT 3.0: web text (Oepen et al., 2025)",
   bullets: [k === "fry_hplt" ? "Pages from Frisian websites, collected 2012–2024" : k === "awa_hplt" ? "The Awadhi Wikipedia and a few Awadhi websites" : "Web pages collected 2012–2024, best-rated pages only", "Machine-translated pages and sites left out"],
