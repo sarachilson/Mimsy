@@ -136,6 +136,10 @@ tr.xlhit td{background:var(--bg-warn)}
 body.noprov .prov{display:none!important}
 /* Loading screen while a language's files download and are prepared: the previous language's content is hidden at once. */
 #app.loading > :not(#langLoading){display:none!important}
+#app.choosing > :not(#langChoose){display:none!important}
+.langloading select{width:auto;font-size:16px;padding:8px 10px;min-width:260px;max-width:90vw;margin:6px 0 14px}
+.dlbar{width:min(320px,80vw);height:6px;margin:14px auto 0;border-radius:3px;background:var(--line2);overflow:hidden}
+.dlbar > div{height:100%;width:0;background:var(--accent);transition:width .2s}
 .langloading{padding:80px 16px;text-align:center;color:var(--muted)}
 .langloading h2{color:var(--ink);margin:16px 0 6px;font-size:20px}
 .langloading p{margin:0;font-size:14px}
@@ -178,7 +182,8 @@ body.noprov .prov{display:none!important}
 
 <noscript><div class="wrap" style="padding:24px 16px"><h1>Mimsy: a multilingual pseudoword generator</h1><p>Mimsy is a pseudoword generator. For each language, a model of letter sequences (letter n-grams, learned from the language&#x27;s real words) produces a large bank of new letter strings, which are then filtered against the corpus and, where available, against dictionaries and inflection tables. No automatic check is perfect: some items will look unrealistic for the language, and now and then a real word or a real inflected form slips through. The bank is deliberately large so that you can filter it on your own criteria, such as length, CV pattern, neighbourhood or wordlikeness, and pick the items that suit your study, rather than rely on the generator&#x27;s choice.</p><p>Mimsy runs in the browser and needs JavaScript. Code and data: <a href="https://github.com/sarachilson/Mimsy">github.com/sarachilson/Mimsy</a></p></div></noscript>
 <main id="app" hidden>
-<div id="langLoading" class="langloading" hidden role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><h2 id="langLoadingName"></h2><p id="langLoadingStage"></p></div>
+<div id="langChoose" class="langloading" hidden><h2><label for="langFirst">Choose a language to begin</label></h2><select id="langFirst"></select><p>Over 200 languages. Each one is downloaded when you choose it; languages with large corpora are 5 to 10 MB and can take a while on a slow connection.</p></div>
+<div id="langLoading" class="langloading" hidden role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><h2 id="langLoadingName"></h2><p id="langLoadingStage"></p><div id="langLoadingBar" class="dlbar" hidden><div></div></div></div>
 <div id="caution" class="caution" hidden></div>
 
 <!-- SEARCH -->
@@ -602,12 +607,36 @@ async function getBytes(path) {
   if (S.mode === "fetch") {
     const i = path.indexOf("/"), r = await fetch((i > 0 ? await baseOf(path.slice(0, i)) : "data/") + path);
     if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`);
-    return new Uint8Array(await r.arrayBuffer());
+    return i > 0 && r.body ? DL.read(path.slice(0, i), r) : new Uint8Array(await r.arrayBuffer());
   }
   const f = S.files.get(path);
   if (!f) throw new Error(`Missing file in the selected folder: ${path}`);
   return new Uint8Array(await f.arrayBuffer());
 }
+// Download progress for the loading screen: bytes received and expected over all files of the language being loaded.
+const DL = {
+  code: null, got: 0, total: 0, open: 0,
+  start(code) { this.code = code; this.got = this.total = this.open = 0; $("#langLoadingBar").hidden = true; $("#langLoadingBar").firstChild.style.width = "0"; },
+  show() {
+    if (this.code !== S.code || !this.open) return;
+    const mb = n => (n / 1048576).toFixed(1), known = this.total >= this.got && this.total > 0;
+    $("#langLoadingStage").textContent = known ? `Downloaded ${mb(this.got)} of ${mb(this.total)} MB` : `Downloaded ${mb(this.got)} MB`;
+    $("#langLoadingBar").hidden = !known; if (known) $("#langLoadingBar").firstChild.style.width = (100 * this.got / this.total).toFixed(1) + "%";
+  },
+  async read(code, r) {
+    const track = code === this.code, len = +r.headers.get("Content-Length") || 0, enc = r.headers.get("Content-Encoding");
+    const reader = r.body.getReader(), parts = []; let n = 0;
+    if (track) { this.open++; if (len && !enc) this.total += len; else this.total = -Infinity; }   // a size is missing: show the amount only
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      parts.push(value); n += value.length;
+      if (track && code === this.code) { this.got += value.length; this.show(); }
+    }
+    if (track && code === this.code) this.open--;
+    const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+    return out;
+  }
+};
 // pref(path) starts a download early; take(path) returns it (or starts it now) and forgets it, so that nothing is held twice.
 const PREF = new Map();
 function pref(path) { if (!PREF.has(path)) { const q = getText(path); q.catch(() => {}); PREF.set(path, q); } }
@@ -656,7 +685,9 @@ function langOptions(filter = null) {
 }
 function fillLangPickers() {
   const opts = langOptions(), cur = S.code;
-  for (const x of [$("#lang"), ...$$(".langSel")]) { x.innerHTML = opts; if (cur) x.value = cur; }
+  const ph = cur ? "" : `<option value="" selected disabled hidden>Choose a language…</option>`;
+  for (const x of [$("#lang"), ...$$(".langSel")]) { x.innerHTML = ph + opts; if (cur) x.value = cur; }
+  $("#langFirst").innerHTML = `<option value="" selected disabled>Choose a language…</option>` + opts;
   $("#xAdd").innerHTML = `<option value="">Add a language…</option>` + langOptions(xsetOk);
 }
 
@@ -669,11 +700,14 @@ function start() {
   fillLangPickers(); sel.disabled = false;
   $$(".langSel").forEach(x => x.addEventListener("change", () => selectLang(x.value)));
   let saved = null; try { saved = localStorage.getItem("pw.lang"); } catch (e) {}
-  if (saved && S.index.languages.some(l => l.code === saved)) sel.value = saved;
-  else if (S.index.languages.some(l => l.code === "english-en")) sel.value = "english-en";
-  sel.addEventListener("change", () => selectLang(sel.value));
-  xInit(sel.value);
-  selectLang(sel.value);
+  if (!(saved && S.index.languages.some(l => l.code === saved))) saved = null;
+  sel.addEventListener("change", () => { if (sel.value) selectLang(sel.value); });
+  $("#langFirst").addEventListener("change", () => { if ($("#langFirst").value) selectLang($("#langFirst").value); });
+  xInit(saved);
+  // No language is loaded until the visitor chooses one (a returning visitor gets the language used last time):
+  // loading a default (it was English, 8 MB) kept people on slow connections waiting for a language they did not want.
+  if (saved) selectLang(saved);
+  else { $("#app").classList.add("choosing"); $("#langChoose").hidden = false; }
 }
 
 // A few common real words of the language as examples: Zipf 4.5–5.5 (frequent content words rather than function words
@@ -691,7 +725,9 @@ function exampleWords(L, n) {
   return out;
 }
 async function selectLang(code) {
+  const first = !S.code;
   S.code = code;
+  if (first) { $("#app").classList.remove("choosing"); $("#langChoose").hidden = true; fillLangPickers(); }
   DISP_NFC = /^korean-/.test(code);
   if (S.L[code] && S.L[code].triModeUsed !== S.triMode) rescoreBank(S.L[code]);
   $("#lang").value = code; $$(".langSel").forEach(x => x.value = code);
@@ -700,7 +736,7 @@ async function selectLang(code) {
   if (fresh) {   // switch away from the previous language at once
     const nm = (S.index.languages.find(l => l.code === code) || {}).name || code;
     $("#langLoadingName").textContent = `Loading ${nm}…`;
-    loadStage(code, "Downloading the word lists. Languages with large corpora can take a few seconds.");
+    DL.start(code); loadStage(code, "Downloading the word lists…");
     $("#app").classList.add("loading"); $("#langLoading").hidden = false;
   }
   $("#langStatus").textContent = "Loading…";
@@ -760,6 +796,7 @@ async function loadLang(code) {
   if (man.realword_filter) pref(code + "/realwords.tsv.gz");
   if (man.cv_guess) pref(code + "/cvguess.json.gz");
   const [ltxt, btxt] = await Promise.all([lexP, bankP, gP]);
+  if (DL.code === code) { DL.code = null; $("#langLoadingBar").hidden = true; }
   loadStage(code, "Preparing the word lists…"); await new Promise(r => setTimeout(r, 0));   // let the loading screen repaint
   const L = { code, manifest: man, models: null, rare: null, custom: {} };
   if (L.manifest.cv_guess) { try { L.cvg = JSON.parse(await take(code + "/cvguess.json.gz")); } catch (e) { L.cvg = null; } }
