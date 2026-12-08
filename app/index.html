@@ -607,7 +607,7 @@ async function getBytes(path) {
   if (S.mode === "fetch") {
     const i = path.indexOf("/"), r = await fetch((i > 0 ? await baseOf(path.slice(0, i)) : "data/") + path);
     if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`);
-    return i > 0 && r.body ? DL.read(path.slice(0, i), r) : new Uint8Array(await r.arrayBuffer());
+    return i > 0 && r.body ? DL.read(path, r) : new Uint8Array(await r.arrayBuffer());
   }
   const f = S.files.get(path);
   if (!f) throw new Error(`Missing file in the selected folder: ${path}`);
@@ -615,24 +615,29 @@ async function getBytes(path) {
 }
 // Download progress for the loading screen: bytes received and expected over all files of the language being loaded.
 const DL = {
-  code: null, got: 0, total: 0, open: 0,
-  start(code) { this.code = code; this.got = this.total = this.open = 0; $("#langLoadingBar").hidden = true; $("#langLoadingBar").firstChild.style.width = "0"; },
+  code: null, got: 0, total: 0, fixed: false,
+  // The expected size comes from languages.json (load_bytes); without it, from the size each file's response announces.
+  start(code) {
+    this.code = code; this.got = 0;
+    this.total = (S.index.languages.find(l => l.code === code) || {}).load_bytes || 0; this.fixed = this.total > 0;
+    $("#langLoadingBar").hidden = true; $("#langLoadingBar").firstChild.style.width = "0";
+  },
   show() {
-    if (this.code !== S.code || !this.open) return;
-    const mb = n => (n / 1048576).toFixed(1), known = this.total >= this.got && this.total > 0;
+    if (this.code !== S.code) return;
+    const mb = n => (n / 1048576).toFixed(1), known = this.total > 0 && this.total >= this.got;
     $("#langLoadingStage").textContent = known ? `Downloaded ${mb(this.got)} of ${mb(this.total)} MB` : `Downloaded ${mb(this.got)} MB`;
     $("#langLoadingBar").hidden = !known; if (known) $("#langLoadingBar").firstChild.style.width = (100 * this.got / this.total).toFixed(1) + "%";
   },
-  async read(code, r) {
-    const track = code === this.code, len = +r.headers.get("Content-Length") || 0, enc = r.headers.get("Content-Encoding");
+  async read(path, r) {
+    const code = path.slice(0, path.indexOf("/"));
+    const track = code === this.code && /\.gz$/.test(path);     // the large files; they are stored compressed, so the sizes match
+    if (track && !this.fixed) this.total += +r.headers.get("Content-Length") || 0;
     const reader = r.body.getReader(), parts = []; let n = 0;
-    if (track) { this.open++; if (len && !enc) this.total += len; else this.total = -Infinity; }   // a size is missing: show the amount only
     for (;;) {
       const { done, value } = await reader.read(); if (done) break;
       parts.push(value); n += value.length;
       if (track && code === this.code) { this.got += value.length; this.show(); }
     }
-    if (track && code === this.code) this.open--;
     const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
     return out;
   }

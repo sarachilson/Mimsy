@@ -18,7 +18,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "afrikaans-af/word/afrikaans.af.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8309916
   },
   {
    "code": "albanian-sq",
@@ -37,7 +38,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "albanian-sq/word/albanian.sq.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7602277
   },
   {
    "code": "amharic-am",
@@ -53,7 +55,8 @@
    "script": "ethiopic",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 9494489
   },
   {
    "code": "arabic-ar",
@@ -72,7 +75,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "arabic-ar/word/arabic.ar.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10975440
   },
   {
    "code": "aragonese-an",
@@ -91,7 +95,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "aragonese-an/word/aragonese.an.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 1200410
   },
   {
    "code": "armenian-hy",
@@ -110,7 +115,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "armenian-hy/word/armenian.hy.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8870252
   },
   {
    "code": "assamese-as",
@@ -129,7 +135,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "assamese-as/word/assamese.as.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9271643
   },
   {
    "code": "asturian-ast",
@@ -148,7 +155,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "asturian-ast/word/asturian.ast.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3458551
   },
   {
    "code": "awadhi-awa",
@@ -166,7 +174,8 @@
    "parents": [
     "hindi-hi"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3062074
   },
   {
    "code": "azerbaijani-az",
@@ -185,7 +194,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "azerbaijani-az/word/azerbaijani.az.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8423221
   },
   {
    "code": "balinese-ban",
@@ -201,7 +211,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 401510
   },
   {
    "code": "bambara-bm",
@@ -217,7 +228,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 882127
   },
   {
    "code": "banjar-bjn",
@@ -233,7 +245,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 517864
   },
   {
    "code": "bashkir-ba",
@@ -249,7 +262,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 5403669
   },
   {
    "code": "basque-eu",
@@ -268,7 +282,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "basque-eu/word/basque.eu.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7815448
   },
   {
    "code": "bavarian-bar",
@@ -286,7 +301,8 @@
    "parents": [
     "german-de"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3174427
   },
   {
    "code": "belarusian-be",
@@ -305,7 +321,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "belarusian-be/word/belarusian.be.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9113234
   },
   {
    "code": "bengali-bn",
@@ -324,7 +341,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "bengali-bn/word/bengali.bn.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3973396
   },
   {
    "code": "bhojpuri-bho",
@@ -342,7 +360,8 @@
    "parents": [
     "hindi-hi"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7656395
   },
   {
    "code": "bikol-bcl",
@@ -358,7 +377,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 381426
   },
   {
    "code": "bishnupriya-bpy",
@@ -374,7 +394,8 @@
    "script": "assamese",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 417029
   },
   {
    "code": "bosnian-bs",
@@ -393,7 +414,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "bosnian-bs/word/bosnian.bs.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8841753
   },
   {
    "code": "braj-bra",
@@ -411,7 +433,8 @@
    "parents": [
     "hindi-hi"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 2155610
   },
   {
    "code": "breton-br",
@@ -430,7 +453,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "breton-br/word/breton.br.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 1716911
   },
   {
    "code": "bulgarian-bg",
@@ -449,7 +473,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "bulgarian-bg/word/bulgarian.bg.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9545668
   },
   {
    "code": "buryat-bxr",
@@ -465,7 +490,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 686707
   },
   {
    "code": "cantonese_jyutping-yue",
@@ -481,7 +507,8 @@
    "script": "syllables",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7399695
   },
   {
    "code": "catalan-ca",
@@ -500,7 +527,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "catalan-ca/word/catalan.ca.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3444430
   },
   {
    "code": "cebuano-ceb",
@@ -516,7 +544,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7322832
   },
   {
    "code": "chechen-ce",
@@ -532,7 +561,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 416756
   },
   {
    "code": "chichewa-ny",
@@ -548,7 +578,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7343535
   },
   {
    "code": "chinese_pinyin-zh",
@@ -567,7 +598,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "chinese_mainland_china-zh_CN/word/chinese_mainland_china.zh_CN.word.raw.tsv"
-   }
+   },
+   "load_bytes": 4870841
   },
   {
    "code": "chuvash-cv",
@@ -583,7 +615,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 937620
   },
   {
    "code": "corsican-co",
@@ -599,7 +632,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 516622
   },
   {
    "code": "crimean_tatar-crh",
@@ -615,7 +649,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7155463
   },
   {
    "code": "croatian-hr",
@@ -634,7 +669,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "croatian-hr/word/croatian.hr.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9331884
   },
   {
    "code": "czech-cs",
@@ -653,7 +689,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "czech-cs/word/czech.cs.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10286231
   },
   {
    "code": "danish-da",
@@ -672,7 +709,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "danish-da/word/danish.da.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8111799
   },
   {
    "code": "dhivehi-dv",
@@ -688,7 +726,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7838435
   },
   {
    "code": "dutch-nl",
@@ -707,7 +746,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "dutch-nl/word/dutch.nl.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8161621
   },
   {
    "code": "eastern_mari-mhr",
@@ -723,7 +763,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 845928
   },
   {
    "code": "egyptian_arabic-arz",
@@ -741,7 +782,8 @@
    "parents": [
     "arabic-ar"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 2367019
   },
   {
    "code": "emilian_romagnol-eml",
@@ -759,7 +801,8 @@
    "parents": [
     "italian-it"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 970414
   },
   {
    "code": "english-en",
@@ -778,7 +821,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "english-en/word/english.en.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7480530
   },
   {
    "code": "erzya-myv",
@@ -794,7 +838,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 439451
   },
   {
    "code": "esperanto-eo",
@@ -813,7 +858,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "esperanto-eo/word/esperanto.eo.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8299393
   },
   {
    "code": "estonian-et",
@@ -832,7 +878,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "estonian-et/word/estonian.et.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8998675
   },
   {
    "code": "faroese-fo",
@@ -848,7 +895,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7505759
   },
   {
    "code": "finnish-fi",
@@ -867,7 +915,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "finnish-fi/word/finnish.fi.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11059718
   },
   {
    "code": "french-fr",
@@ -886,7 +935,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "french-fr/word/french.fr.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7886866
   },
   {
    "code": "friulian-fur",
@@ -902,7 +952,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7433797
   },
   {
    "code": "galician-gl",
@@ -921,7 +972,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "galician-gl/word/galician.gl.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7925885
   },
   {
    "code": "ganda-lg",
@@ -937,7 +989,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7681127
   },
   {
    "code": "georgian-ka",
@@ -956,7 +1009,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "georgian-ka/word/georgian.ka.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10089974
   },
   {
    "code": "german-de",
@@ -975,7 +1029,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "german-de/word/german.de.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8339770
   },
   {
    "code": "gilaki-glk",
@@ -991,7 +1046,8 @@
    "script": "alphabet",
    "abjad": true,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 673618
   },
   {
    "code": "greek-el",
@@ -1010,7 +1066,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "greek-el/word/greek.el.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9485031
   },
   {
    "code": "greenlandic-kl",
@@ -1026,7 +1083,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1047309
   },
   {
    "code": "guarani-gn",
@@ -1042,7 +1100,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 445769
   },
   {
    "code": "gujarati-gu",
@@ -1058,7 +1117,8 @@
    "script": "gujarati",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 9330237
   },
   {
    "code": "haitian-ht",
@@ -1074,7 +1134,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 499359
   },
   {
    "code": "hausa-ha",
@@ -1090,7 +1151,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7304067
   },
   {
    "code": "hebrew-he",
@@ -1109,7 +1171,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "hebrew-he/word/hebrew.he.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9826779
   },
   {
    "code": "hindi-hi",
@@ -1128,7 +1191,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "hindi-hi/word/hindi.hi.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3558251
   },
   {
    "code": "hungarian-hu",
@@ -1147,7 +1211,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "hungarian-hu/word/hungarian.hu.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11153761
   },
   {
    "code": "icelandic-is",
@@ -1166,7 +1231,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "icelandic-is/word/icelandic.is.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8464734
   },
   {
    "code": "ido-io",
@@ -1182,7 +1248,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1110127
   },
   {
    "code": "igbo-ig",
@@ -1201,7 +1268,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "igbo-ig/word/igbo.ig.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 2931145
   },
   {
    "code": "ilocano-ilo",
@@ -1217,7 +1285,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7517006
   },
   {
    "code": "indonesian-id",
@@ -1236,7 +1305,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "indonesian-id/word/indonesian.id.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 4642580
   },
   {
    "code": "interlingua-ia",
@@ -1252,7 +1322,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1058349
   },
   {
    "code": "interlingue-ie",
@@ -1268,7 +1339,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 334585
   },
   {
    "code": "irish-ga",
@@ -1287,7 +1359,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "irish-ga/word/irish.ga.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7630256
   },
   {
    "code": "italian-it",
@@ -1306,7 +1379,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "italian-it/word/italian.it.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8313169
   },
   {
    "code": "japanese-ja",
@@ -1325,7 +1399,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "japanese-ja/word/japanese.ja.word.raw.tsv"
-   }
+   },
+   "load_bytes": 3245671
   },
   {
    "code": "javanese-jv",
@@ -1341,7 +1416,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7522414
   },
   {
    "code": "kabuverdianu-kea",
@@ -1357,7 +1433,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1291856
   },
   {
    "code": "kabyle-kab",
@@ -1373,7 +1450,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7148389
   },
   {
    "code": "kannada-kn",
@@ -1392,7 +1470,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "kannada-kn/word/kannada.kn.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10697517
   },
   {
    "code": "kapampangan-pam",
@@ -1408,7 +1487,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 402514
   },
   {
    "code": "karachay_balkar-krc",
@@ -1424,7 +1504,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1316850
   },
   {
    "code": "kashubian-csb",
@@ -1440,7 +1521,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 523158
   },
   {
    "code": "kazakh-kk",
@@ -1459,7 +1541,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "kazakh-kk/word/kazakh.kk.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11667270
   },
   {
    "code": "kinyarwanda-rw",
@@ -1475,7 +1558,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8105000
   },
   {
    "code": "komi-kv",
@@ -1491,7 +1575,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 448521
   },
   {
    "code": "komi_permyak-koi",
@@ -1507,7 +1592,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 358570
   },
   {
    "code": "konkani-gom",
@@ -1523,7 +1609,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1101275
   },
   {
    "code": "korean-ko",
@@ -1542,7 +1629,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "korean-ko/word/korean.ko.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7555181
   },
   {
    "code": "kurdish-ku",
@@ -1561,7 +1649,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "kurdish-ku/word/kurdish.ku.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3420199
   },
   {
    "code": "kurmanji-kmr",
@@ -1577,7 +1666,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7746977
   },
   {
    "code": "kyrgyz-ky",
@@ -1593,7 +1683,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 18728893
   },
   {
    "code": "ladino-lad",
@@ -1609,7 +1700,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 517382
   },
   {
    "code": "latgalian-ltg",
@@ -1625,7 +1717,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7452744
   },
   {
    "code": "latin-la",
@@ -1641,7 +1734,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3023372
   },
   {
    "code": "latvian-lv",
@@ -1660,7 +1754,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "latvian-lv/word/latvian.lv.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3967272
   },
   {
    "code": "ligurian-lij",
@@ -1676,7 +1771,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3719561
   },
   {
    "code": "limburgish-lim",
@@ -1695,7 +1791,8 @@
     "dutch-nl",
     "german-de"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 2977941
   },
   {
    "code": "lingala-ln",
@@ -1711,7 +1808,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3245611
   },
   {
    "code": "lithuanian-lt",
@@ -1730,7 +1828,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "lithuanian-lt/word/lithuanian.lt.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9057554
   },
   {
    "code": "lombard-lmo",
@@ -1746,7 +1845,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1114936
   },
   {
    "code": "low_german-nds",
@@ -1762,7 +1862,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3027771
   },
   {
    "code": "lower_sorbian-dsb",
@@ -1778,7 +1879,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 563767
   },
   {
    "code": "luxembourgish-lb",
@@ -1797,7 +1899,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "luxembourgish-lb/word/luxembourgish.lb.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8245727
   },
   {
    "code": "macedonian-mk",
@@ -1816,7 +1919,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "macedonian-mk/word/macedonian.mk.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8872953
   },
   {
    "code": "magahi-mag",
@@ -1834,7 +1938,8 @@
    "parents": [
     "hindi-hi"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7509797
   },
   {
    "code": "maithili-mai",
@@ -1850,7 +1955,8 @@
    "script": "devanagari",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8428839
   },
   {
    "code": "malagasy-mg",
@@ -1866,7 +1972,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7384342
   },
   {
    "code": "malay-ms",
@@ -1885,7 +1992,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "malay-ms/word/malay.ms.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 2657194
   },
   {
    "code": "malayalam-ml",
@@ -1904,7 +2012,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "malayalam-ml/word/malayalam.ml.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11440368
   },
   {
    "code": "maltese-mt",
@@ -1920,7 +2029,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7605743
   },
   {
    "code": "manx-gv",
@@ -1936,7 +2046,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 344704
   },
   {
    "code": "maori-mi",
@@ -1952,7 +2063,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3095086
   },
   {
    "code": "marathi-mr",
@@ -1971,7 +2083,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "marathi-mr/word/marathi.mr.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10218229
   },
   {
    "code": "mazanderani-mzn",
@@ -1987,7 +2100,8 @@
    "script": "alphabet",
    "abjad": true,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1005160
   },
   {
    "code": "minangkabau-min",
@@ -2003,7 +2117,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1461944
   },
   {
    "code": "mingrelian-xmf",
@@ -2019,7 +2134,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1681372
   },
   {
    "code": "mirandese-mwl",
@@ -2035,7 +2151,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1351238
   },
   {
    "code": "mizo-lus",
@@ -2051,7 +2168,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7621496
   },
   {
    "code": "mongolian-mn",
@@ -2070,7 +2188,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "mongolian-mn/word/mongolian.mn.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8655042
   },
   {
    "code": "navajo-nv",
@@ -2086,7 +2205,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 318435
   },
   {
    "code": "nepali-ne",
@@ -2105,7 +2225,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "nepali-ne/word/nepali.ne.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9633426
   },
   {
    "code": "newar-new",
@@ -2121,7 +2242,8 @@
    "script": "devanagari",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1113010
   },
   {
    "code": "northern_frisian-frr",
@@ -2137,7 +2259,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 330141
   },
   {
    "code": "northern_sami-se",
@@ -2156,7 +2279,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "northern_sami-se/word/northern_sami.se.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 446008
   },
   {
    "code": "northern_sotho-nso",
@@ -2172,7 +2296,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 340275
   },
   {
    "code": "norwegian-no",
@@ -2191,7 +2316,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "norwegian-no/word/norwegian.no.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7916916
   },
   {
    "code": "norwegian_nynorsk-nn",
@@ -2210,7 +2336,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "norwegian_nynorsk-nn/word/norwegian_nynorsk.nn.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8244662
   },
   {
    "code": "occitan-oc",
@@ -2229,7 +2356,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "occitan-oc/word/occitan.oc.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8004660
   },
   {
    "code": "odia-or",
@@ -2248,7 +2376,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "odia-or/word/odia.or.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9314455
   },
   {
    "code": "oromo-om",
@@ -2264,7 +2393,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8029512
   },
   {
    "code": "ossetian-os",
@@ -2280,7 +2410,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 481826
   },
   {
    "code": "papiamento-pap",
@@ -2296,7 +2427,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 6364749
   },
   {
    "code": "pashto-ps",
@@ -2315,7 +2447,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "pashto-ps/word/pashto.ps.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8328504
   },
   {
    "code": "persian-fa",
@@ -2334,7 +2467,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "persian-fa/word/persian.fa.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 4734830
   },
   {
    "code": "piedmontese-pms",
@@ -2350,7 +2484,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 708517
   },
   {
    "code": "polish-pl",
@@ -2369,7 +2504,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "polish-pl/word/polish.pl.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11115754
   },
   {
    "code": "portuguese-pt",
@@ -2388,7 +2524,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "portuguese-pt/word/portuguese.pt.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8230145
   },
   {
    "code": "portuguese_brazil-pt_BR",
@@ -2407,7 +2544,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "portuguese_brazil-pt_BR/word/portuguese_brazil.pt_BR.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7902054
   },
   {
    "code": "portuguese_mozambique-pt_MZ",
@@ -2426,7 +2564,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "portuguese_mozambique-pt_MZ/word/portuguese_mozambique.pt_MZ.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 408626
   },
   {
    "code": "punjabi-pa",
@@ -2442,7 +2581,8 @@
    "script": "gurmukhi",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7686466
   },
   {
    "code": "quechua-qu",
@@ -2458,7 +2598,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 320618
   },
   {
    "code": "romanian-ro",
@@ -2477,7 +2618,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "romanian-ro/word/romanian.ro.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8130756
   },
   {
    "code": "romansh-rm",
@@ -2493,7 +2635,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 747639
   },
   {
    "code": "rundi-rn",
@@ -2509,7 +2652,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7088031
   },
   {
    "code": "russian-ru",
@@ -2528,7 +2672,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "russian-ru/word/russian.ru.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11614692
   },
   {
    "code": "rusyn-rue",
@@ -2544,7 +2689,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 742563
   },
   {
    "code": "samoan-sm",
@@ -2560,7 +2706,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 2444688
   },
   {
    "code": "sanskrit-sa",
@@ -2576,7 +2723,8 @@
    "script": "devanagari",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 10583496
   },
   {
    "code": "sardinian-sc",
@@ -2592,7 +2740,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7767855
   },
   {
    "code": "scots-sco",
@@ -2608,7 +2757,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1693892
   },
   {
    "code": "scottish_gaelic-gd",
@@ -2627,7 +2777,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "scottish_gaelic-gd/word/scottish_gaelic.gd.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 3748362
   },
   {
    "code": "serbian-sr",
@@ -2646,7 +2797,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "serbian-sr/word/serbian.sr.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8936608
   },
   {
    "code": "sesotho-st",
@@ -2662,7 +2814,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 4453848
   },
   {
    "code": "shona-sn",
@@ -2678,7 +2831,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7738653
   },
   {
    "code": "sicilian-scn",
@@ -2694,7 +2848,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1311325
   },
   {
    "code": "silesian-szl",
@@ -2710,7 +2865,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7623158
   },
   {
    "code": "sindhi-sd",
@@ -2729,7 +2885,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "sindhi-sd/word/sindhi.sd.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7777942
   },
   {
    "code": "sinhala-si",
@@ -2748,7 +2905,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "sinhala-si/word/sinhala.si.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 6387054
   },
   {
    "code": "slovak-sk",
@@ -2767,7 +2925,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "slovak-sk/word/slovak.sk.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9758069
   },
   {
    "code": "slovenian-sl",
@@ -2786,7 +2945,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "slovenian-sl/word/slovenian.sl.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9124789
   },
   {
    "code": "somali-so",
@@ -2805,7 +2965,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "somali-so/word/somali.so.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8270570
   },
   {
    "code": "spanish-es",
@@ -2824,7 +2985,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "spanish-es/word/spanish.es.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8533709
   },
   {
    "code": "spanish_latin_america-es_419",
@@ -2843,7 +3005,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "spanish_latin_america-es_419/word/spanish_latin_america.es_419.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8400494
   },
   {
    "code": "sundanese-su",
@@ -2859,7 +3022,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7368810
   },
   {
    "code": "swahili-sw",
@@ -2878,7 +3042,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "swahili-sw/word/swahili.sw.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8234319
   },
   {
    "code": "swedish-sv",
@@ -2897,7 +3062,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "swedish-sv/word/swedish.sv.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 8206478
   },
   {
    "code": "swiss_german-gsw",
@@ -2915,7 +3081,8 @@
    "parents": [
     "german-de"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3231246
   },
   {
    "code": "tagalog-tl",
@@ -2934,7 +3101,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "tagalog-tl/word/tagalog.tl.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7495331
   },
   {
    "code": "tajik-tg",
@@ -2950,7 +3118,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8976783
   },
   {
    "code": "tamil-ta",
@@ -2969,7 +3138,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "tamil-ta/word/tamil.ta.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 11534422
   },
   {
    "code": "tatar-tt",
@@ -2988,7 +3158,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "tatar-tt/word/tatar.tt.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 18169899
   },
   {
    "code": "telugu-te",
@@ -3007,7 +3178,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "telugu-te/word/telugu.te.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10895262
   },
   {
    "code": "thai-th",
@@ -3026,7 +3198,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "thai-th/word/thai.th.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 9463296
   },
   {
    "code": "tigrinya-ti",
@@ -3042,7 +3215,8 @@
    "script": "ethiopic",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7952690
   },
   {
    "code": "tulu-tcy",
@@ -3058,7 +3232,8 @@
    "script": "kannada",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 731171
   },
   {
    "code": "turkish-tr",
@@ -3077,7 +3252,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "turkish-tr/word/turkish.tr.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 23732479
   },
   {
    "code": "turkmen-tk",
@@ -3093,7 +3269,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8394968
   },
   {
    "code": "tuvan-tyv",
@@ -3109,7 +3286,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1235768
   },
   {
    "code": "udmurt-udm",
@@ -3125,7 +3303,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 398698
   },
   {
    "code": "ukrainian-uk",
@@ -3144,7 +3323,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "ukrainian-uk/word/ukrainian.uk.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 10935950
   },
   {
    "code": "upper_sorbian-hsb",
@@ -3160,7 +3340,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7483336
   },
   {
    "code": "urdu-ur",
@@ -3179,7 +3360,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "urdu-ur/word/urdu.ur.word.pron-one_col-default.filtered_by_pron.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 5756008
   },
   {
    "code": "uyghur-ug",
@@ -3195,7 +3377,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 18450856
   },
   {
    "code": "uzbek-uz",
@@ -3214,7 +3397,8 @@
    "films_file": {
     "archive": "FILMS_sm.zip",
     "path": "uzbek-uz/word/uzbek.uz.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 15845215
   },
   {
    "code": "venetian-vec",
@@ -3230,7 +3414,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1535830
   },
   {
    "code": "vietnamese-vi",
@@ -3249,7 +3434,8 @@
    "films_file": {
     "archive": "FILMS_data.zip",
     "path": "vietnamese-vi/word/vietnamese.vi.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 388901
   },
   {
    "code": "volapuk-vo",
@@ -3265,7 +3451,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 297309
   },
   {
    "code": "voro-vro",
@@ -3281,7 +3468,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 488361
   },
   {
    "code": "walloon-wa",
@@ -3297,7 +3485,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 947364
   },
   {
    "code": "waray-war",
@@ -3313,7 +3502,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1423147
   },
   {
    "code": "welsh-cy",
@@ -3332,7 +3522,8 @@
    "films_file": {
     "archive": "FILMS_med.zip",
     "path": "welsh-cy/word/welsh.cy.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
-   }
+   },
+   "load_bytes": 7610781
   },
   {
    "code": "west_flemish-vls",
@@ -3350,7 +3541,8 @@
    "parents": [
     "dutch-nl"
    ],
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 1108017
   },
   {
    "code": "western_frisian-fy",
@@ -3366,7 +3558,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7662496
   },
   {
    "code": "western_mari-mrj",
@@ -3382,7 +3575,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 361423
   },
   {
    "code": "western_punjabi-pnb",
@@ -3398,7 +3592,8 @@
    "script": "alphabet",
    "abjad": true,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 3148559
   },
   {
    "code": "wolof-wo",
@@ -3414,7 +3609,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 2276330
   },
   {
    "code": "xhosa-xh",
@@ -3430,7 +3626,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7464089
   },
   {
    "code": "yakut-sah",
@@ -3446,7 +3643,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 7048196
   },
   {
    "code": "yiddish-yi",
@@ -3462,7 +3660,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8008069
   },
   {
    "code": "yoruba-yo",
@@ -3478,7 +3677,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 4335659
   },
   {
    "code": "zazaki-diq",
@@ -3494,7 +3694,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 957281
   },
   {
    "code": "zulu-zu",
@@ -3510,7 +3711,8 @@
    "script": "alphabet",
    "abjad": false,
    "parents": null,
-   "films_file": null
+   "films_file": null,
+   "load_bytes": 8629474
   }
  ]
 }

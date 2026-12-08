@@ -1382,6 +1382,9 @@ def films_file(lang):
     return json.load(open(p, encoding="utf-8")).get(lang)
 
 
+LOAD_FILES = ("lexicon.tsv.gz", "bank.tsv.gz", "morph.tsv.gz", "bank_morph.tsv.gz", "lex_morph.tsv.gz", "realwords.tsv.gz", "cvguess.json.gz")
+
+
 def write_index(out):
     langs = []
     for lang in sorted(LANGS):
@@ -1394,7 +1397,9 @@ def write_index(out):
                           "cv_approximate": m.get("cv_approximate", False), "family": FAMILY.get(lang, "Other"),
                           "writing": writing_system(m.get("alphabet", "")), "length_unit": m.get("length_unit", "letters"), "script": m.get("script", "alphabet"),
                           "abjad": bool(m.get("rules", {}).get("allow_no_vowel")), "parents": m.get("parents"),
-                          "films_file": None if LANGS[lang].get("no_films") else films_file(lang)})
+                          "films_file": None if LANGS[lang].get("no_films") else films_file(lang),
+                          # size of the files the app downloads when the language is chosen (for its progress display)
+                          "load_bytes": sum(os.path.getsize(os.path.join(out, lang, f)) for f in LOAD_FILES if os.path.exists(os.path.join(out, lang, f)))})
     json.dump({"version": VERSION, "languages": langs}, open(os.path.join(out, "languages.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
