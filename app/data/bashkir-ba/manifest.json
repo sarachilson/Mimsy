@@ -6,11 +6,15 @@
  "corpus_tokens": 1606435,
  "small_corpus": true,
  "bands_enabled": false,
- "caution": "1.6 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 34,835 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages.",
+ "caution": "1.6 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 34,835 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages. The Bashkir text contains Tatar words and passages that could not be separated out, so some pseudowords may look Tatar.",
  "caution_items": [
   {
    "title": "Small corpus",
    "text": "1.6 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 34,835 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages."
+  },
+  {
+   "title": "Mixed with Tatar",
+   "text": "The Bashkir text contains Tatar words and passages that could not be separated out, so some pseudowords may look Tatar."
   }
  ],
  "script": "alphabet",

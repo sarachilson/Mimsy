@@ -6,6 +6,7 @@
  "corpus_tokens": 16449562,
  "small_corpus": true,
  "bands_enabled": false,
+ "text_tokens": null,
  "caution": "16.4 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 118,204 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages.",
  "caution_items": [
   {
@@ -18,7 +19,7 @@
  "experimental": false,
  "parents": null,
  "parents_detail": null,
- "created": "2026-11-13",
+ "created": "2026-12-07",
  "source": "FILMS/OPUS subtitle frequency list: armenian-hy/word/armenian.hy.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv; Leipzig Corpora Collection word list hye_wikipedia_2021_1M (CC BY; Goldhahn, Eckart & Quasthoff 2012)",
  "sources_detail": {
   "films": true,
@@ -2734,6 +2735,15 @@
    "օա"
   ]
  },
+ "source_tokens": {
+  "films": 90752,
+  "lists": {
+   "hye_wikipedia_2021_1M": 15242332,
+   "hye_news_2021_30K": 528346,
+   "hye_news_2020_30K": 511687,
+   "hye_news_2019_10K": 167197
+  }
+ },
  "training": {
   "train_words": 113622,
   "reference_words": 118204,
@@ -2786,9 +2796,11 @@
   }
  },
  "uncased_names": null,
+ "run_together": null,
+ "diacritic_twins": null,
  "rules": {},
  "realword_filter": {
-  "date": "2026-11-19",
+  "date": "2026-12-07",
   "bank_items": 300000,
   "removed": 3763,
   "removed_pct": 1.25,
@@ -2826,14 +2838,5 @@
    }
   },
   "rule": "a bank item is dropped if a Hunspell dictionary (affixes on, compounding off, lower-case or capitalised) accepts it, if it is a UniMorph lemma or form, or if it occurs (in lower case, in cased scripts) in a Bible translation"
- },
- "source_tokens": {
-  "films": 90752,
-  "lists": {
-   "hye_wikipedia_2021_1M": 15242332,
-   "hye_news_2021_30K": 528346,
-   "hye_news_2020_30K": 511687,
-   "hye_news_2019_10K": 167197
-  }
  }
 }

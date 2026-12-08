@@ -6,11 +6,15 @@
  "corpus_tokens": 465909,
  "small_corpus": true,
  "bands_enabled": false,
- "caution": "0.5 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 13,398 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages. Mazanderani is written in the Persian alphabet without short vowels. CV here is orthographic: alef, waw and ye count as V. Diacritics were removed.",
+ "caution": "0.5 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 13,398 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages. The word list comes from a small Wikipedia with many short articles on places, written with much Persian vocabulary. Some pseudowords may look more like Persian than Mazanderani. Mazanderani is written in the Persian alphabet without short vowels. CV here is orthographic: alef, waw and ye count as V. Diacritics were removed.",
  "caution_items": [
   {
    "title": "Small corpus",
    "text": "0.5 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 13,398 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages."
+  },
+  {
+   "title": "Mixed with Persian",
+   "text": "The word list comes from a small Wikipedia with many short articles on places, written with much Persian vocabulary. Some pseudowords may look more like Persian than Mazanderani."
   },
   {
    "title": "Abjad: CV is orthographic",

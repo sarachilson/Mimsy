@@ -10,6 +10,7 @@ Reads one slim word list per language (word, freq, zipf, ipa) and writes, per la
 The work is split into resumable steps so it can run in short sessions:
   python3 build_bank.py --lang english-en --budget 160
 """
+import hashlib
 import argparse, collections, ctypes, gzip, json, math, os, random, sys, time, unicodedata
 import numpy as np
 from languages import LANGS, BASE_V, FAMILY
@@ -645,6 +646,12 @@ def neighbour_metrics(lib, queries, lex_words, lex_flags, alphabet):
     return old, near, nd, n1, n1h
 
 
+# Web-page furniture that web and news text carries into every language's word list (audit of 8 Dec 2026: "com", "www",
+# "facebook" were reference words in some 35 languages). Too short for the English-contamination rule; treated the same
+# way: kept in the reject list, never a reference word. Applies to Latin-script languages other than English.
+WEB_JUNK = set("http https www com org net html htm php jpg jpeg png gif pdf src href var url blog login email online download "
+               "facebook twitter youtube google whatsapp instagram copyright cookies posted admin permalink".split())
+
 # ---------------------------------------------------------------- pipeline steps
 def step_prepare(lang, cfg, args, outdir, work):
     alphabet, plain, all_forms, total_mass, plain_mass, corpus_tokens, lz = load_words(lang, cfg, args.slim, args.leipzig)
@@ -653,7 +660,7 @@ def step_prepare(lang, cfg, args, outdir, work):
     if lz and lang != "english-en" and "a" in alphabet and "e" in alphabet and cfg.get("eng_filter", True):   # Latin-script languages (eng_filter=False for Scots, which shares its vocabulary with English)
         ENG = english_lexicon(args.out)
         for w, v in plain.items():
-            if v[3] == "leipzig" and len(w) >= ENG_FILTER_MINLEN and ENG.get(w, 0) >= ENG_FILTER_ZIPF:
+            if v[3] == "leipzig" and ((len(w) >= ENG_FILTER_MINLEN and ENG.get(w, 0) >= ENG_FILTER_ZIPF) or w in WEB_JUNK):
                 plain[w] = (v[0], v[1], v[2], "leipzig_eng"); eng_removed.append(w)
     # Special letters left out (cfg diacritic_twins = {special letter: plain letter}; Maltese, 18 Nov 2026). Web text is
     # often typed without ċ ġ ħ ż (cirka for ċirka, jinghatalu for jingħatalu). A form without special letters that has a
@@ -1150,6 +1157,14 @@ def step_metrics(lang, cfg, args, outdir, work, deadline):
     lex_words = [w for w, _ in lex]
     flags = np.array([z >= HIGH_ZIPF for _, z in lex], dtype=np.uint8)
     lib = load_lib()
+    # Cached chunks are only valid for the lexicon and the generated items they were computed from. (Audit of 8 Dec 2026:
+    # the Armenian bank carried distances from an earlier lexicon, left over when a rebuild was resumed.)
+    key = hashlib.md5(("\n".join(lex_words) + "\n\n" + "\n".join(g[0] for g in gen)).encode("utf-8")).hexdigest()
+    kf = os.path.join(work, "metrics.key")
+    if not os.path.exists(kf) or open(kf).read().strip() != key:
+        for fn in os.listdir(work):
+            if fn.startswith("metrics_") and fn.endswith(".npy"): os.remove(os.path.join(work, fn))
+        open(kf, "w").write(key)
     chunk = 2000
     for s in range(0, len(gen), chunk):
         fn = os.path.join(work, f"metrics_{s:07d}.npy")
@@ -1169,7 +1184,7 @@ EXTRA_DESC = {"kaz_mkd_books_news": "and the books and news of the Multi-Domain 
               "mlt_macocu": "and the Maltese web corpus MaCoCu-mt 2.0", "awa_kmi": "the K.M. Institute Awadhi corpus",
               "awa_manas": "and the Ramcharitmanas",
               "bra_kmi": "the K.M. Institute Braj corpus", "mag_kmi": "the K.M. Institute Magahi corpus"}
-EXTRA_DESC.update({c + "_wura": "and the WURA collection of news and audited web text" for c in ("orm", "mlg", "hau", "amh", "som", "swa", "afr")})
+EXTRA_DESC.update({c + "_wura": "and the WURA collection of news and audited web text" for c in ("orm", "hau", "amh", "som", "swa", "afr")})
 
 
 def caution_items(cfg, st):
@@ -1382,11 +1397,18 @@ def films_file(lang):
     return json.load(open(p, encoding="utf-8")).get(lang)
 
 
+def second_repo(out):
+    """Language folders published from the second repository (Mimsy_Data): those listed in .gitignore as /app/data/<code>/."""
+    gi = os.path.join(out, "..", "..", ".gitignore")
+    if not os.path.exists(gi): return set()
+    return {l.strip()[len("/app/data/"):].strip("/") for l in open(gi, encoding="utf-8") if l.strip().startswith("/app/data/")}
+
+
 LOAD_FILES = ("lexicon.tsv.gz", "bank.tsv.gz", "morph.tsv.gz", "bank_morph.tsv.gz", "lex_morph.tsv.gz", "realwords.tsv.gz", "cvguess.json.gz")
 
 
 def write_index(out):
-    langs = []
+    langs = []; repo2 = second_repo(out)
     for lang in sorted(LANGS):
         mf = os.path.join(out, lang, "manifest.json")
         if os.path.exists(mf):
@@ -1399,6 +1421,7 @@ def write_index(out):
                           "abjad": bool(m.get("rules", {}).get("allow_no_vowel")), "parents": m.get("parents"),
                           "films_file": None if LANGS[lang].get("no_films") else films_file(lang),
                           # size of the files the app downloads when the language is chosen (for its progress display)
+                          "repo": 2 if lang in repo2 else 1,     # which site serves the folder (the app then needs no probe request)
                           "load_bytes": sum(os.path.getsize(os.path.join(out, lang, f)) for f in LOAD_FILES if os.path.exists(os.path.join(out, lang, f)))})
     json.dump({"version": VERSION, "languages": langs}, open(os.path.join(out, "languages.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

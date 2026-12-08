@@ -6,11 +6,15 @@
  "corpus_tokens": 5634078,
  "small_corpus": true,
  "bands_enabled": false,
- "caution": "5.6 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 45,777 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages. Shahmukhi (Urdu-type Arabic script) is written without short vowels. CV here is orthographic: alif, waw, ye and bari ye count as V; the aspiration letter (ھ) and nun ghunna (ں) count as consonant letters (at the grapheme level ھ joins the consonant before it). Diacritics were removed.",
+ "caution": "5.6 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 45,777 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages. The word list comes from the Western Punjabi Wikipedia, which contains many Urdu words and passages: about half of its common longer words are also common Urdu words. Some pseudowords may look more like Urdu than Punjabi. Shahmukhi (Urdu-type Arabic script) is written without short vowels. CV here is orthographic: alif, waw, ye and bari ye count as V; the aspiration letter (ھ) and nun ghunna (ں) count as consonant letters (at the grapheme level ھ joins the consonant before it). Diacritics were removed.",
  "caution_items": [
   {
    "title": "Small corpus",
    "text": "5.6 million words, versus hundreds of millions for the main languages. Frequency values are unreliable, so there are no frequency bands, only the all-words generators. The reference lexicon has 45,777 words, so generators, neighbourhood measures and cluster filters are rougher than for the main languages."
+  },
+  {
+   "title": "Mixed with Urdu",
+   "text": "The word list comes from the Western Punjabi Wikipedia, which contains many Urdu words and passages: about half of its common longer words are also common Urdu words. Some pseudowords may look more like Urdu than Punjabi."
   },
   {
    "title": "Abjad: CV is orthographic",

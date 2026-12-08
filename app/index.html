@@ -479,6 +479,13 @@ body.noprov .prov{display:none!important}
 <script src="lib/jszip.min.js"></script>
 <script>
 "use strict";
+/* Contents of this script (search for the "----" headings):
+     basics · data access (files, languages.json, loading a language, measures computed in the browser)
+     letters, CV, legality · graphemes · Kneser-Ney letter model · orthographic neighbourhood · live generation
+     tables · tabs · search (bank tab) · generate tab (hidden) · analyze · match (and reading uploaded tables)
+     syllable-symbol languages · about (sources, citations, the About page) · real words of other languages
+     cross-language sets
+   Data comes from pipeline/ (see ../MAINTAINING.md). Functions marked "mirrors ..." must stay in step with the pipeline. */
 /* ------------------------------------------------------------------ basics */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -600,7 +607,9 @@ function showProgress(tableId, done, total, t0, label) {
 // GitHub Pages limits one site to about 1 GB. A folder's place is found once, by asking for its manifest here.
 const DATA2 = "../../Mimsy_Data/", BASE = new Map();
 function baseOf(folder) {
-  if (!BASE.has(folder)) BASE.set(folder, fetch("data/" + folder + "/manifest.json", { method: "HEAD" }).then(r => r.ok ? "data/" : DATA2, () => "data/"));
+  // languages.json says which site serves a folder ("repo": 1 or 2); without that entry the app asks (one extra request)
+  const known = S.mode === "fetch" && S.index && (S.index.languages.find(l => l.code === folder) || {}).repo;
+  if (!BASE.has(folder)) BASE.set(folder, known ? Promise.resolve(known === 2 ? DATA2 : "data/") : fetch("data/" + folder + "/manifest.json", { method: "HEAD" }).then(r => r.ok ? "data/" : DATA2, () => "data/"));
   return BASE.get(folder);
 }
 async function getBytes(path) {
@@ -1676,7 +1685,7 @@ const TIPS = {
   like: "Wordlikeness: mean trigram frequency (with word boundaries), as a percentile among the language's real words of the same length (60 = more typical letter sequences than 60% of real words of that length).",
   tri: "Raw wordlikeness value: mean log10 of the number of reference words containing each of the item's trigrams.",
   old: "OLD20: mean edit distance to the 20 closest real words. Lower = denser neighbourhood.",
-  n1: "Coltheart's N: number of real words one letter change away.",
+  n1: "Coltheart's N: number of real words one edit away (one letter changed, added or removed).",
   n1h: "Number of one-letter neighbours that are high-frequency words (Zipf ≥ 4).",
   near: "The closest real word by edit distance (ties broken by frequency).",
   nd: "Edit distance to the nearest real word: letters changed, added or removed.",
@@ -1832,8 +1841,8 @@ function runSearch(keep) {
   const sy = v => { let t = norm(v); if (!t) return t; if (L.hangul) return t.normalize("NFD"); if (!L.syl) return t; if (!L.pinyin) t = t.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60)); return pinyinToSym(L, t) || t; };
   const st = sy($("#sStart").value), en = sy($("#sEnd").value), has = sy($("#sHas").value), avoid = new Set([...sy($("#sAvoid").value)]);
   let md = +$("#sMinDist").value;
-  if (nmin !== null && nmin >= 1 && md >= 2) { md = 1; $("#sMinDist").value = "1"; setHint("#sNHint", "Min. distance reset to Any: N ≥ 1 needs a real word one letter away.", "Coltheart's N counts the reference words (Zipf ≥ 2) that differ from the item by exactly one letter substitution. It is always 0 when the minimum distance is 2 or more, so the two settings exclude each other; whichever you change last wins."); }
-  else setHint("#sNHint", md >= 2 ? "With a distance of 2 or more, N is always 0." : "Real words one letter away.", "Coltheart's N counts the reference words (Zipf ≥ 2) that differ from the item by exactly one letter substitution. It is always 0 when the minimum distance is 2 or more, so the two settings exclude each other; whichever you change last wins.");
+  if (nmin !== null && nmin >= 1 && md >= 2) { md = 1; $("#sMinDist").value = "1"; setHint("#sNHint", "Min. distance reset to Any: N ≥ 1 needs a real word one letter away.", "Coltheart's N counts the reference words that are one edit away from the item: one letter changed, added or removed. It is always 0 when the minimum distance is 2 or more, so the two settings exclude each other; whichever you change last wins."); }
+  else setHint("#sNHint", md >= 2 ? "With a distance of 2 or more, N is always 0." : "Real words one letter away.", "Coltheart's N counts the reference words that are one edit away from the item: one letter changed, added or removed. It is always 0 when the minimum distance is 2 or more, so the two settings exclude each other; whichever you change last wins.");
 
   const embKeep = embFilter("s");
   const genSel = $("#sGen").value;
@@ -1964,7 +1973,7 @@ $$(".embZipf").forEach(sel => sel.addEventListener("change", () => {
 const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 $("#sGo").addEventListener("click", () => { runSearch(); toTop(); });
 // N ≥ 1 and a minimum distance of 2+ exclude each other; the control changed last wins.
-$("#sMinDist").addEventListener("change", () => { const n = $("#sNMin").value; if (+$("#sMinDist").value >= 2 && n !== "" && +n >= 1) { $("#sNMin").value = ""; setHint("#sNHint", "Minimum N cleared: with a distance of 2 or more, N is always 0.", "Coltheart's N counts the reference words (Zipf ≥ 2) that differ from the item by exactly one letter substitution. It is always 0 when the minimum distance is 2 or more, so the two settings exclude each other; whichever you change last wins."); } });
+$("#sMinDist").addEventListener("change", () => { const n = $("#sNMin").value; if (+$("#sMinDist").value >= 2 && n !== "" && +n >= 1) { $("#sNMin").value = ""; setHint("#sNHint", "Minimum N cleared: with a distance of 2 or more, N is always 0.", "Coltheart's N counts the reference words that are one edit away from the item: one letter changed, added or removed. It is always 0 when the minimum distance is 2 or more, so the two settings exclude each other; whichever you change last wins."); } });
 $("#sXlBtn").addEventListener("click", () => { S.xlRemove = !S.xlRemove; runSearch(true); });
 $("#cvBasisSel").addEventListener("change", () => { S.cvBasis = $("#cvBasisSel").value; $("#mCvBasis").value = S.cvBasis; runSearch(true); });
 $("#mCvBasis").addEventListener("change", () => { S.cvBasis = $("#mCvBasis").value; $("#cvBasisSel").value = S.cvBasis; runSearch(true); });
@@ -2517,27 +2526,37 @@ const EXTRA_SOURCES = {
     bullets: ["The complete poem, seven books", "Older vocabulary and spellings than today's Awadhi"],
     cite: `Tulsidas (c. 1574–1577). <i>Rāmcaritmānas</i>. Devanagari text from <a href="https://github.com/WirelessAlien/Ramcharitmanas" target="_blank" rel="noopener">github.com/WirelessAlien/Ramcharitmanas</a> (public domain, Unlicense)` } };
 // HPLT 3.0 web text (pipeline/count_hplt.py): one generic entry; millions of words kept per language.
-// WURA (news sites checked by hand plus audited web text) for seven African languages, counted with pipeline/count_wura.py
-const WURA_DOCS = { orm: "10,173", mlg: "163,356", hau: "330,766", amh: "113,594", som: "921,448", swa: "958,706", afr: "933,291" };
+// WURA (news sites checked by hand plus audited web text) for six African languages, counted with pipeline/count_wura.py
+const WURA_DOCS = { orm: "10,173", hau: "330,766", amh: "107,531", som: "921,448", swa: "958,706", afr: "863,737" };
 for (const c in WURA_DOCS) EXTRA_SOURCES[c + "_wura"] = {
   name: "WURA: news and audited web text (Oladipo et al., 2023)",
-  bullets: [WURA_DOCS[c] + " documents, mostly from news sites", "Left out: machine-translated sites, religious and spam pages, pages already counted from HPLT, and lines mostly in English or French"],
+  bullets: [WURA_DOCS[c] + " documents, mostly from news sites", "Left out: machine-translated sites, religious and spam pages, pages in other languages, and lines mostly in English or French"],
   cite: `Oladipo, A., Adeyemi, M., Ahia, O., Owodunni, A., Ogundepo, O., Adelani, D., &amp; Lin, J. (2023). Better quality pre-training data and T5 models for African languages. <i>Proceedings of EMNLP 2023</i>, 158–168. Data: <a href="https://huggingface.co/datasets/castorini/wura" target="_blank" rel="noopener">huggingface.co/datasets/castorini/wura</a> (Apache-2.0)` };
 const hpltSource = k => ({
-  name: "HPLT 3.0: web text (Oepen et al., 2025)",
+  name: "HPLT 3.0: web text (Oepen et al., 2026)",
   bullets: [k === "fry_hplt" ? "Pages from Frisian websites, collected 2012–2024" : k === "awa_hplt" ? "The Awadhi Wikipedia and a few Awadhi websites" : "Web pages collected 2012–2024, best-rated pages only", "Machine-translated pages and sites left out"],
-  cite: `Oepen, S., et al. (2025). <i>HPLT 3.0: Very large-scale multilingual resources for LLMs and MT</i>. arXiv. <a href="https://arxiv.org/abs/2511.01066" target="_blank" rel="noopener">arxiv.org/abs/2511.01066</a> (data: <a href="https://hplt-project.org/datasets/v3.0" target="_blank" rel="noopener">hplt-project.org/datasets/v3.0</a>, CC0)` });
+  cite: `Oepen, S., et al. (2026). HPLT 3.0: Very large-scale multilingual resources for LLMs and MT. <i>Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026)</i>, 1409–1434. <a href="https://aclanthology.org/2026.lrec-1.110/" target="_blank" rel="noopener">aclanthology.org/2026.lrec-1.110</a> (data: <a href="https://hplt-project.org/datasets/v3.0" target="_blank" rel="noopener">hplt-project.org/datasets/v3.0</a>, CC0)` });
 const lzLists = m => { const lz = (m.sources_detail || {}).leipzig || {}; return [lz.corpus, ...(lz.extra || [])].filter(Boolean); };
 const extraSources = m => lzLists(m).map(k => EXTRA_SOURCES[k] || (/_hplt$/.test(k) ? hpltSource(k) : null)).filter(Boolean);
 // Sources of a language on the About page: every source with its full name and size, largest first
 // (manifest source_tokens: words of text per source; older manifests without it are listed without sizes).
 const fmtWords = n => !n ? "" : n >= 1e9 ? `${(n / 1e9).toFixed(1)} billion words` : n >= 1e7 ? `${Math.round(n / 1e6)} million words` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} million words` : `${(Math.round(n / 1000) * 1000).toLocaleString("en-US")} words`;
+// Languages built from a source of their own, and the tools that supplied the readings of the syllable languages.
+const OWN_SOURCE = { "cantonese_jyutping-yue": {
+  name: "rime-cantonese: Cantonese word frequencies and Jyutping readings (CanCLID)",
+  bullets: ["Word frequencies from the essay-cantonese list; readings from the Jyutping dictionary (main reading of each character)"],
+  cite: `CanCLID (Cantonese Computational Linguistics Infrastructure Development Workgroup). <i>rime-cantonese</i>. <a href="https://github.com/rime/rime-cantonese" target="_blank" rel="noopener">github.com/rime/rime-cantonese</a> (CC BY 4.0)` } };
+const READINGS_BY = { "chinese_pinyin-zh": ["Pinyin readings of the subtitle words were added with pypinyin", `pinyin readings: <i>pypinyin</i>, <a href="https://github.com/mozillazg/python-pinyin" target="_blank" rel="noopener">github.com/mozillazg/python-pinyin</a> (MIT)`],
+  "japanese-ja": ["Katakana readings of the subtitle words were added with pykakasi (KAKASI dictionary)", `katakana readings: <i>pykakasi</i>, <a href="https://codeberg.org/miurahr/pykakasi" target="_blank" rel="noopener">codeberg.org/miurahr/pykakasi</a> (GPL-3)`] };
+const usesFilms = m => !OWN_SOURCE[m.language] && !/^(Leipzig|HPLT|Text corpus)/.test(m.source || "FILMS");
 function aboutSources(m) {
   const src = m.source || "", lz = (m.sources_detail || {}).leipzig, ff = filmsFile(S.code, m), st = m.source_tokens || {}, lt = st.lists || {}, out = [];
   const isExtra = k => EXTRA_SOURCES[k] || /_hplt$/.test(k);
   const item = (n, name, body) => out.push([n || 0, `<div>${name}${n ? ` <span class="pill">${fmtWords(n)}</span>` : ""}</div>${body}`]);
-  if (ff || !/^(Leipzig|HPLT|Text corpus)/.test(src)) item(st.films, "FILMS: a multilingual word frequency corpus based on film subtitles (Chilson, Sineva &amp; Schmalz, 2024)",
-    `<ul class="hint" style="margin:0 0 6px;padding-left:18px"><li>Word counts from film and television subtitles</li></ul>`);
+  const own = OWN_SOURCE[m.language], rb = READINGS_BY[m.language];
+  if (own) item(m.corpus_tokens, esc(own.name), `<ul class="hint" style="margin:0 0 6px;padding-left:18px">${own.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`);
+  else if (ff || usesFilms(m)) item(st.films, "FILMS: a multilingual word frequency corpus based on film subtitles (Chilson, Sineva &amp; Schmalz, 2024)",
+    `<ul class="hint" style="margin:0 0 6px;padding-left:18px"><li>Word counts from film and television subtitles</li>${rb ? `<li>${esc(rb[0])}</li>` : ""}</ul>`);
   if (lz && lz.corpus) { const ls = [lz.corpus, ...(lz.extra || [])].filter(k => !isExtra(k));
     if (ls.length) item(ls.reduce((a, k) => a + (lt[k] || 0), 0), "Leipzig Corpora Collection (Goldhahn, Eckart &amp; Quasthoff, 2012)",
       `<ul class="hint" style="margin:0 0 6px;padding-left:18px"><li>Word lists from ${esc([...new Set(ls.map(k => ({ news: "news", newscrawl: "news", "news-typical": "news", wikipedia: "Wikipedia", web: "web", "web-public": "web", community: "community web", mixed: "mixed web and news" })[k.split("_")[1]] || k.split("_")[1]))].join(", "))} text · CC BY</li></ul>`); }
@@ -2717,7 +2736,7 @@ function renderAbout() {
   <ul>
    <li><b>OLD20</b>: mean Levenshtein distance to the 20 closest reference words (Yarkoni, Balota &amp; Yap, 2008).</li>
    <li><b>OLD20 pct</b> and <b>N pct</b>: the same two measures as percentiles among this language's bank items (pseudowords) of the same length — 50 = a typically dense item of that length. Raw OLD20 and N depend on lexicon size, symbol inventory and typical word length (a language with several hundred thousand reference words is far denser than one with ten thousand), so only the percentiles are comparable across languages.</li>
-   <li><b>Coltheart's N</b>: the number of reference words one letter change away. In Analyze words, <b>High-freq. neighbours</b> counts only those with Zipf ≥ 4. Note that with a minimum distance of 2 or more, N is always 0.</li>
+   <li><b>Coltheart's N</b>: the number of reference words one edit away, that is, with one letter changed, added or removed. (Coltheart's original N counts only changed letters; this wider count is also called N1.) In Analyze words, <b>High-freq. neighbours</b> counts only those with Zipf ≥ 4. Note that with a minimum distance of 2 or more, N is always 0.</li>
    <li><b>Nearest word</b>, its edit distance and its Zipf frequency.</li>
    <li><b>Zipf frequency</b>: log10 of the word's frequency per billion words, so 3 = one per million and 4 = ten per million (van Heuven, Mandera, Keuleers &amp; Brysbaert 2014).</li>
    <li><b>Wordlikeness %</b>: the item's mean trigram frequency, as a percentile among the language's real words (reference lexicon) of the same length: 60 means more typical letter sequences than 60% of real words of that length. It is a convenience scale for the raw value, not a rating; “wordlikeness” in the rating sense (Bailey &amp; Hahn 2001) is a different, subjective measure that trigram frequency predicts only in part. <b>Trigram freq.</b> is the raw value: the item is split into letter trigrams including a word-start and a word-end marker (e.g. <span class="mono">^ga gar ard rde den en$</span> for “garden”); each trigram's frequency is the number of reference words containing it; the score is the mean of log10(frequency + 1) across the item's trigrams (the summed bigram-frequency tradition of Rice &amp; Robinson 1975 and Gernsbacher 1984, extended here to trigrams; cf. the unconstrained trigram statistics of MCWord, Medler &amp; Binder 2005). It describes sublexical typicality for matching stimuli; it does not capture similarity to a specific word (see OLD20, nearest word and embedded word).</li>
@@ -2734,19 +2753,24 @@ function renderAbout() {
    <li>Mimsy is in beta. No automatic check is perfect: a few items will look unnatural for the language, and now and then a real word slips through. Have a speaker of the language look over your final items.</li>
    ${m.script === "syllables" ? "" : `<li>The models work on written letters, not on sounds; the graphemic and phonological CV patterns are worked out afterwards.</li>`}
    ${m.morphology || m.script === "syllables" ? "" : `<li>There is no morphology check for ${esc(m.name)}: pseudowords can contain real prefixes or suffixes, and a rare inflected form of a real word can slip through.</li>`}
-   <li>Neighbourhood measures (OLD20, Coltheart's N, nearest word) compare an item with the language's reference words: the real words that occur at least about once per hundred million words of text.</li>
+   <li>Neighbourhood measures (OLD20, Coltheart's N, nearest word) compare an item with the language's reference words: ${(() => { const z = L.lex.zipf.length ? L.lex.zipf[L.lex.zipf.length - 1] : 2;
+     if (z < 2.4) return "the real words that occur at least about once per hundred million words of text.";
+     const pm = Math.pow(10, z - 3), f = pm >= 10 ? Math.round(pm) : pm >= 1 ? +pm.toFixed(1) : +pm.toFixed(2);
+     return `the ${L.lex.words.length.toLocaleString()} real words found often enough in the corpus. This corpus is small, so that means about ${f} or more per million words, and rarer real words are missing from the list; the measures are therefore rougher than for a language with a large corpus.`; })()}</li>
   </ul>
   <h2>Data resources and citation</h2>
   <p>When you use ${esc(m.name)} pseudowords or measures from Mimsy, please cite the data they are built on:</p>
   <ul>
-   ${!/^(Leipzig|HPLT|Text corpus)/.test(m.source || "FILMS") ? `<li><b>FILMS</b> (word frequencies from film subtitles, with IPA transcriptions): Chilson, S., Sineva, E., &amp; Schmalz, X. (2024). <i>FILMS: A multilingual word frequency corpus based on film subtitles with IPA transcriptions.</i> OSF Preprints. <a href="https://doi.org/10.31219/osf.io/zy5qf" target="_blank" rel="noopener">https://doi.org/10.31219/osf.io/zy5qf</a></li>` : ""}
+   ${OWN_SOURCE[m.language] ? `<li><b>${esc(OWN_SOURCE[m.language].name.split(":")[0])}</b>: ${OWN_SOURCE[m.language].cite}</li>` : ""}
+   ${usesFilms(m) ? `<li><b>FILMS</b> (word frequencies from film subtitles, with IPA transcriptions): Chilson, S., Sineva, E., &amp; Schmalz, X. (2024). <i>FILMS: A multilingual word frequency corpus based on film subtitles with IPA transcriptions.</i> OSF Preprints. <a href="https://doi.org/10.31219/osf.io/zy5qf" target="_blank" rel="noopener">https://doi.org/10.31219/osf.io/zy5qf</a>${READINGS_BY[m.language] ? `; ${READINGS_BY[m.language][1]}` : ""}</li>` : ""}
    ${lzLists(m).some(k => !EXTRA_SOURCES[k] && !/_hplt$/.test(k)) ? `<li><b>Leipzig Corpora Collection</b> (word-frequency lists of news, web and Wikipedia corpora, released under CC BY): Goldhahn, D., Eckart, T., &amp; Quasthoff, U. (2012). Building large monolingual dictionaries at the Leipzig Corpora Collection: From 100 to 200 languages. In <i>Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC 2012)</i> (pp. 759–765). European Language Resources Association.</li>` : ""}
    ${extraSources(m).map(x => `<li><b>${esc(x.name.split(" (")[0].split(":")[0])}</b>: ${x.cite}</li>`).join("")}
   </ul>
-  ${(() => { const sd = m.sources_detail || {}, lz = sd.leipzig && sd.leipzig.corpus, films = !/^(Leipzig|HPLT|Text corpus)/.test(m.source || "FILMS");
+  ${(() => { const sd = m.sources_detail || {}, lz = sd.leipzig && sd.leipzig.corpus, films = usesFilms(m);
      const ff = filmsFile(S.code, m), fs = `FILMS${ff ? ` (file <span class="mono" style="word-break:break-all">${esc(ff)}</span>)` : ""}`;
      const lzs = lzLists(m).filter(k => !EXTRA_SOURCES[k] && !/_hplt$/.test(k)), parts = [];
      if (films) parts.push(fs);
+     if (OWN_SOURCE[m.language]) parts.push(esc(OWN_SOURCE[m.language].name.split(":")[0]));
      if (lzs.length) parts.push(`the Leipzig ${lzs.length > 1 ? "corpora" : "corpus"} <span class="mono">${esc(lzs.join(", "))}</span>`);
      for (const x of extraSources(m)) parts.push(esc(x.name));
      return `<p class="hint">Files used for ${esc(m.name)}: ${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts[0] || fs}.</p>`; })()}

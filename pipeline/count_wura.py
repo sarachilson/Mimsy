@@ -7,7 +7,9 @@ WURA documents have no per-line language labels or machine-translation scores (u
     exact repeat of a document already counted (same text);
   * documents from translation farms are skipped (site address starting with the language code, WURA_CODES; and
     the sites in _hplt/farms.tsv);
-  * documents from jw.org (religious text) and spam documents (three or more adult, pill or gambling words) are skipped;
+  * documents from jw.org and other religious publishers, spam documents (three or more adult, pill, gambling or
+    forex-trading words), sites named in WURA_DROP_HOSTS, and documents in another language (Tigrinya in the Amharic file)
+    are skipped;
   * text lines of fewer than MIN_LINE words are left out (menus, captions);
   * a line is left out when half or more of its words of 3+ letters are common English or French words (Zipf >= 3 in
     Mimsy's English and French lists, and not nearly as common in the language's own list);
@@ -96,8 +98,16 @@ farm = re.compile(r"^(?:%s)\." % "|".join(map(re.escape, CODES))) if CODES else 
 WIKI = ("wikipedia.org", "wikisource.org", "wiktionary.org", "wikibooks.org", "wikiquote.org", "wikimedia.org")
 # Religious publisher present in most files (Mimsy does not use religious-heavy text), and spam: a document with three or
 # more of the words below (adult, pills, gambling) is skipped; so is a site whose address contains one.
-DROP_HOST = re.compile(r"(?:^|\.)jw\.org$")
-SPAM = re.compile(r"\b(?:milf|bbw|shemale|porno?|xxx|tits|hentai|viagra|cialis|casino|escorts?|sexcam|webcam|dating|blowjob|anal)\b", re.I)
+DROP_HOST = re.compile(r"(?:^|\.)jw\.org$|vatican|tewahdo")
+# Further sites to leave out for one language (WURA_DROP_HOSTS, a regular expression on the site address). Used 7 Dec 2026:
+#   afr  "\.info$"                   (hundreds of machine-made .info spam sites: forex, pills, dating)
+#   mlg  "wikipedia|wiktionary"      (bot-written stubs on asteroids and communes; a dictionary of other languages' words)
+XHOST = re.compile(os.environ["WURA_DROP_HOSTS"]) if os.environ.get("WURA_DROP_HOSTS") else None
+# Another language inside the file: a document is skipped when the other language's commonest words outnumber the
+# language's own (WURA's "amh" file holds about 8% Tigrinya: Eritrean news, VOA Tigrigna).
+OTHER = {"amh": (set("ነው ላይ እና ወደ ውስጥ ጋር ነበር ደግሞ አንድ ይህ እንደ ብቻ ናቸው ሲሆን ወይም በኋላ ሁሉ በዚህ".split()),
+                 set("ኣብ ናይ እዩ ካብ እቲ ከም ድማ ምስ ናብ ዘሎ ነቲ ከኣ ኣሎ ኢዩ እቶም ኣብቲ እዮም ኣብዚ ነዚ ድሕሪ".split()))}
+SPAM = re.compile(r"\b(?:milf|bbw|shemale|porno?|xxx|tits|hentai|viagra|cialis|casino|escorts?|sexcam|webcam|dating|blowjob|anal|forex|bitcoin|binêre|binere|trading|garcinia|phen375)\b", re.I)
 SPAM_HOST = re.compile(r"milf|porn|xxx|sex|dating|casino|escort|videochat|webcam|viagra|cialis|pharma")
 fp = os.path.join(HERE, "_hplt", "farms.tsv")
 FARMS = {l.split("\t")[0].strip() for l in open(fp, encoding="utf-8")} if os.path.exists(fp) else set()
@@ -119,6 +129,10 @@ with open(src, "rb") as f:
         if (farm and farm.match(host) and not host.endswith(WIKI)) or host in FARMS:
             s["documents_farm"] += 1; continue
         if DROP_HOST.search(host): s["documents_religious_site"] += 1; continue
+        if XHOST and XHOST.search(host): s["documents_dropped_site"] += 1; continue
+        if tag in OTHER:
+            toks = text.split(); own_n = sum(x in OTHER[tag][0] for x in toks); oth_n = sum(x in OTHER[tag][1] for x in toks)
+            if oth_n > own_n: s["documents_other_language"] += 1; continue
         if SPAM_HOST.search(host) or len(SPAM.findall(text)) >= 3: s["documents_spam"] += 1; continue
         if u and url_key(u) in seen_urls: s["documents_in_hplt"] += 1; continue
         h = hashlib.md5(text.encode("utf-8")).digest()[:8]

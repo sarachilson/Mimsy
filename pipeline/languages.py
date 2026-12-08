@@ -258,7 +258,7 @@ LANGS = {
     "mizo-lus":      dict(leipzig_extra=['lus_hplt'], bank_scale=(2, 100000), multi_source_train=True, ref_cap=300000, name="Mizo", alphabets=[latin("ṭâá")], y="C", no_films=True, no_bands=True, leipzig="lus_news_2020_30K",
                           cv_note="Tone is not marked in the source; â and á are kept as written."),
     "minangkabau-min": dict(name="Minangkabau", alphabets=[LATIN], y="C", no_films=True, no_bands=True, leipzig="min_wikipedia_2021_100K"),
-    "malagasy-mg":   dict(leipzig_extra=['mlg_wura', 'plt_hplt'], bank_scale=(2, 100000), multi_source_train=True, ref_cap=300000, name="Malagasy", alphabets=[latin("àéô", "qw")], y="V", no_films=True, no_bands=True, leipzig="mlg_web_2012_30K"),
+    "malagasy-mg":   dict(leipzig_extra=['plt_hplt'], bank_scale=(2, 100000), multi_source_train=True, ref_cap=300000, name="Malagasy", alphabets=[latin("àéô", "qw")], y="V", no_films=True, no_bands=True, leipzig="mlg_web_2012_30K"),
     "maori-mi":      dict(leipzig_extra=['mri_hplt'], bank_scale=(2, 100000), multi_source_train=True, ref_cap=300000, name="Maori", alphabets=["aeiouāēīōūhkmnprtwg"], y="C", no_films=True, no_bands=True, leipzig="mri_web_2011_100K",
                           cv_note="Only the Maori alphabet is used (a e i o u with macrons, h k m n p r t w, ng, wh); words with other letters (loanwords, names) were left out."),
     "mirandese-mwl": dict(name="Mirandese", alphabets=[latin("çéáóíú")], y="auto", no_films=True, no_bands=True, leipzig="mwl_wikipedia_2021_30K"),
@@ -441,6 +441,21 @@ LANGS = {
 
 
 # Language family (branch level) for the app's "sort by family" picker; keys are the codes above.
+# Word lists that measurably contain another language (audit of 8 Dec 2026: share of a language's commonest words that are
+# also among the commonest words of a larger language). The caution banner says so; the lists themselves are unchanged.
+_ENG = ("Contains English words", "The web and subtitle text for this language mixes in English. Common English words are kept out of what the generator learns from, but some pseudowords may still look English.")
+_MIXED = {
+    "western_punjabi-pnb": ("Mixed with Urdu", "The word list comes from the Western Punjabi Wikipedia, which contains many Urdu words and passages: about half of its common longer words are also common Urdu words. Some pseudowords may look more like Urdu than Punjabi."),
+    "bashkir-ba": ("Mixed with Tatar", "The Bashkir text contains Tatar words and passages that could not be separated out, so some pseudowords may look Tatar."),
+    "gilaki-glk": ("Mixed with Persian", "The word list comes from a small Wikipedia with many short articles on places, written with much Persian vocabulary. Some pseudowords may look more like Persian than Gilaki."),
+    "mazanderani-mzn": ("Mixed with Persian", "The word list comes from a small Wikipedia with many short articles on places, written with much Persian vocabulary. Some pseudowords may look more like Persian than Mazanderani."),
+    "lingala-ln": ("Contains French words", "The web text for Lingala mixes in French. Common French words are kept out of what the generator learns from, but some pseudowords may still look French."),
+    "silesian-szl": ("Names and Polish words", "The Silesian web text contains many first names and Polish words, so some pseudowords may look like names or like Polish."),
+    "tagalog-tl": _ENG, "yoruba-yo": _ENG, "igbo-ig": _ENG,
+}
+for _k, _v in _MIXED.items():
+    LANGS[_k].setdefault("caution_extra", _v)
+
 _FAM = {
     "Germanic": "english-en german-de dutch-nl danish-da swedish-sv norwegian-no norwegian_nynorsk-nn icelandic-is faroese-fo afrikaans-af luxembourgish-lb low_german-nds northern_frisian-frr western_frisian-fy scots-sco yiddish-yi swiss_german-gsw bavarian-bar limburgish-lim west_flemish-vls",
     "Romance": "french-fr italian-it spanish-es spanish_latin_america-es_419 portuguese-pt portuguese_brazil-pt_BR portuguese_mozambique-pt_MZ romanian-ro catalan-ca galician-gl aragonese-an asturian-ast occitan-oc corsican-co ligurian-lij lombard-lmo mirandese-mwl piedmontese-pms romansh-rm sardinian-sc sicilian-scn venetian-vec walloon-wa ladino-lad latin-la emilian_romagnol-eml friulian-fur",
