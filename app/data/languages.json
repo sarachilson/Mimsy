@@ -4,9 +4,9 @@
   {
    "code": "afrikaans-af",
    "name": "Afrikaans",
-   "reference_words": 123266,
+   "reference_words": 90491,
    "small_corpus": false,
-   "corpus_tokens": 617132727,
+   "corpus_tokens": 64275499,
    "experimental": false,
    "cv_approximate": false,
    "family": "Germanic",
@@ -19,7 +19,7 @@
     "archive": "FILMS_sm.zip",
     "path": "afrikaans-af/word/afrikaans.af.word.pron-one_col-default.filtered_by_pron.spell_checked.zipf_4.tsv"
    },
-   "load_bytes": 8309916
+   "load_bytes": 7958272
   },
   {
    "code": "albanian-sq",
@@ -44,9 +44,9 @@
   {
    "code": "amharic-am",
    "name": "Amharic",
-   "reference_words": 300000,
-   "small_corpus": false,
-   "corpus_tokens": 76904317,
+   "reference_words": 170299,
+   "small_corpus": true,
+   "corpus_tokens": 13459457,
    "experimental": false,
    "cv_approximate": true,
    "family": "Semitic",
@@ -56,7 +56,7 @@
    "abjad": false,
    "parents": null,
    "films_file": null,
-   "load_bytes": 9494489
+   "load_bytes": 7915050
   },
   {
    "code": "arabic-ar",
